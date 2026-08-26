@@ -15,8 +15,7 @@ interface Props {
 
 const PROVIDER_LABEL: Record<string, string> = {
   garmin: "Garmin",
-  fitbit: "Fitbit",
-  google_fit: "Google Fit",
+  google_health: "Google Health (Fitbit + Pixel Watch)",
   mock: "Mock (sample data)",
 };
 

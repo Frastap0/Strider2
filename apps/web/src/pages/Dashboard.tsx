@@ -25,6 +25,7 @@ export function Dashboard() {
   const [events, setEvents] = useState<AdaptationEvent[]>([]);
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
@@ -59,7 +60,24 @@ export function Dashboard() {
     refresh();
   }, [refresh]);
 
+  // Pick up the redirect back from the Google Health OAuth callback.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const connected = params.get("connected");
+    const oauthError = params.get("google_health_error");
+    if (connected) setNotice(`Connected ${connected.replace("_", " ")}.`);
+    if (oauthError) setError(`Google Health connection failed: ${oauthError}`);
+    if (connected || oauthError) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
+
   const handleConnect = async (provider: string) => {
+    if (provider === "google_health") {
+      const { authUrl } = await api.getGoogleHealthAuthUrl(ATHLETE_ID);
+      window.location.href = authUrl; // full-page redirect through Google's consent screen
+      return;
+    }
     await api.connectProvider(ATHLETE_ID, provider);
     await refresh();
   };
@@ -99,6 +117,12 @@ export function Dashboard() {
           {athlete.name} · {athlete.sports.join(", ")}
         </p>
       </header>
+
+      {notice && (
+        <div className="card notice">
+          {notice} <button onClick={() => setNotice(null)}>Dismiss</button>
+        </div>
+      )}
 
       <section className="card">
         <h2>Training load</h2>

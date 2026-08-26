@@ -1,10 +1,11 @@
 # Strider2
 
-A multi-sport AI training coach: pulls activity data from Garmin, Fitbit,
-Google Fit (and more), builds a periodized training plan toward your goal
-event, and adapts that plan as your training actually unfolds — using
-established training-science models (see [docs/RESEARCH_NOTES.md](docs/RESEARCH_NOTES.md))
-rather than guesswork.
+A multi-sport AI training coach: pulls activity data from Garmin and Google
+Health (which covers Fitbit devices and Pixel Watches — see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for why), builds a periodized
+training plan toward your goal event, and adapts that plan as your training
+actually unfolds — using established training-science models (see
+[docs/RESEARCH_NOTES.md](docs/RESEARCH_NOTES.md)) rather than guesswork.
 
 ## What's here (v1)
 
@@ -18,8 +19,9 @@ rather than guesswork.
   changed and why.
 - **Pluggable data sources** — a `ProviderAdapter` interface with a fully
   working `MockProvider` (realistic synthetic history, no credentials
-  needed) plus structured stubs for Garmin, Fitbit, and Google Fit that
-  document exactly what real OAuth integration requires.
+  needed), a real working **Google Health** OAuth2 integration (covers
+  Fitbit + Pixel Watch), and a structured Garmin stub documenting exactly
+  what its OAuth1.0a + webhook integration requires.
 - **Dashboard** — training-load chart, connected accounts, weekly plan, and
   an adaptation feed.
 
@@ -38,14 +40,21 @@ pnpm dev:web            # http://localhost:5173 (proxies /api to the server abov
 Open http://localhost:5173, click **Sync now** to pull in (mock) activity
 data, and watch the plan and adaptation feed respond.
 
-### Connecting real Garmin / Fitbit / Google Fit accounts
+### Connecting Google Health (Fitbit / Pixel Watch)
 
-Not wired up yet — each provider's file
-(`apps/api/src/providers/{garmin,fitbit,googleFit}Provider.ts`) documents the
-real OAuth flow, required scopes, and API endpoints. Implementing one means
-filling in that file and setting its env vars; nothing else in the app needs
-to change, since everything else only talks to the shared `ProviderAdapter`
-interface.
+This one's real. Copy `apps/api/.env.example` to `apps/api/.env`, follow the
+5-step Google Cloud setup in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#connecting-google-health), fill
+in `GOOGLE_HEALTH_CLIENT_ID` / `GOOGLE_HEALTH_CLIENT_SECRET`, restart the
+API, and click **Connect** next to Google Health on the dashboard.
+
+### Connecting Garmin
+
+Not wired up yet — `apps/api/src/providers/garminProvider.ts` documents the
+real OAuth1.0a flow, required scopes, and Garmin's push/webhook model.
+Implementing it means filling in that file (plus a webhook receiver) and
+setting its env vars; nothing else in the app needs to change, since
+everything else only talks to the shared `ProviderAdapter` interface.
 
 ## Scripts
 

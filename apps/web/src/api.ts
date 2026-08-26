@@ -32,6 +32,9 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ provider }),
     }),
+  /** google_health connects via OAuth — get the consent URL and redirect the browser to it. */
+  getGoogleHealthAuthUrl: (athleteId: string) =>
+    request<{ authUrl: string }>(`/oauth/google_health/auth-url?athleteId=${encodeURIComponent(athleteId)}`),
   sync: (athleteId: string) =>
     request<{ newActivities: number; providerErrors: unknown[]; adaptationEvents: AdaptationEvent[]; plan: TrainingPlan | null }>(
       `/sync/${athleteId}`,

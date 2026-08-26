@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import athletesRouter from "./routes/athletes.js";
@@ -5,6 +6,7 @@ import providersRouter from "./routes/providers.js";
 import activitiesRouter from "./routes/activities.js";
 import syncRouter from "./routes/sync.js";
 import planRouter from "./routes/plan.js";
+import oauthRouter from "./routes/oauth.js";
 
 const app = express();
 app.use(cors());
@@ -17,6 +19,7 @@ app.use("/api/providers", providersRouter);
 app.use("/api/activities", activitiesRouter);
 app.use("/api/sync", syncRouter);
 app.use("/api/plan", planRouter);
+app.use("/api/oauth", oauthRouter);
 
 const port = Number(process.env.PORT ?? 4000);
 app.listen(port, () => {

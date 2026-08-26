@@ -26,6 +26,20 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "..", "data");
 const DATA_FILE = path.join(DATA_DIR, "db.json");
 
+/**
+ * A stored OAuth2 token set for one connected provider account. Kept
+ * separate from `ProviderAccount` (which the frontend can read) — tokens
+ * never leave the server.
+ */
+export interface OAuthTokenRecord {
+  providerAccountId: string;
+  accessToken: string;
+  refreshToken?: string;
+  /** Epoch ms. */
+  expiresAt: number;
+  scope?: string;
+}
+
 export interface DbShape {
   athletes: Record<string, AthleteProfile>;
   goals: Record<string, Goal>;
@@ -33,10 +47,19 @@ export interface DbShape {
   plans: Record<string, TrainingPlan>;
   providerAccounts: Record<string, ProviderAccount>;
   adaptationEvents: Record<string, AdaptationEvent>;
+  oauthTokens: Record<string, OAuthTokenRecord>;
 }
 
 function emptyDb(): DbShape {
-  return { athletes: {}, goals: {}, activities: {}, plans: {}, providerAccounts: {}, adaptationEvents: {} };
+  return {
+    athletes: {},
+    goals: {},
+    activities: {},
+    plans: {},
+    providerAccounts: {},
+    adaptationEvents: {},
+    oauthTokens: {},
+  };
 }
 
 function load(): DbShape {

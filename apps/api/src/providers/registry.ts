@@ -1,14 +1,12 @@
 import type { DataSource, ProviderAdapter } from "@strider2/shared";
 import { MockProvider } from "./mockProvider.js";
 import { GarminProvider } from "./garminProvider.js";
-import { FitbitProvider } from "./fitbitProvider.js";
-import { GoogleFitProvider } from "./googleFitProvider.js";
+import { GoogleHealthProvider } from "./googleHealthProvider.js";
 
 const providers: Record<Exclude<DataSource, "manual">, ProviderAdapter> = {
   mock: new MockProvider(),
   garmin: new GarminProvider(),
-  fitbit: new FitbitProvider(),
-  google_fit: new GoogleFitProvider(),
+  google_health: new GoogleHealthProvider(),
 };
 
 export function getProvider(source: DataSource): ProviderAdapter {

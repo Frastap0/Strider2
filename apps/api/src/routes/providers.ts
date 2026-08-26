@@ -3,10 +3,11 @@ import { z } from "zod";
 import type { DataSource, ProviderAccount } from "@strider2/shared";
 import { db, persist } from "../db.js";
 import { listProviders } from "../providers/registry.js";
+import { clearTokens } from "../oauth/tokenStore.js";
 
 const router: Router = Router();
 
-const SOURCES: DataSource[] = ["garmin", "fitbit", "google_fit", "mock"];
+const SOURCES: DataSource[] = ["garmin", "google_health", "mock"];
 
 /** What provider adapters exist and whether each is live-configured (has real credentials). */
 router.get("/catalog", (_req, res) => {
@@ -25,10 +26,11 @@ const connectSchema = z.object({
 });
 
 /**
- * Connect a provider account. For `mock`, this "just works" (no OAuth needed).
- * For a real provider, this is the point where a client would instead be
- * redirected through that provider's OAuth consent screen; wiring a real
- * `authUrl` here is the natural next step once credentials exist.
+ * Connect a provider account directly — for `mock` (no auth needed) and, for
+ * now, `garmin` (still a placeholder pending its OAuth1.0a implementation).
+ * `google_health` has a real OAuth2 flow (see routes/oauth.ts) and isn't
+ * connectable this way — it needs a real access token, not just a row in the
+ * table.
  */
 router.post("/:athleteId/connect", (req, res) => {
   const athlete = db.athletes[req.params.athleteId];
@@ -36,6 +38,12 @@ router.post("/:athleteId/connect", (req, res) => {
 
   const parsed = connectSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
+
+  if (parsed.data.provider === "google_health") {
+    return res.status(400).json({
+      error: "google_health connects via OAuth — call GET /api/oauth/google_health/auth-url and redirect the browser there instead.",
+    });
+  }
 
   const id = `pa_${Date.now().toString(36)}`;
   const account: ProviderAccount = {
@@ -56,6 +64,9 @@ router.post("/:athleteId/:accountId/disconnect", (req, res) => {
     return res.status(404).json({ error: "Provider account not found" });
   }
   account.status = "disconnected";
+  if (account.provider === "google_health") {
+    clearTokens(account.id);
+  }
   persist();
   res.json(account);
 });
