@@ -1,0 +1,20 @@
+{
+  "name": "strider2",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-sport AI coach: ingests data from Garmin, Fitbit, Google Fit and other sources, builds and adapts a periodized training plan.",
+  "scripts": {
+    "postinstall": "pnpm --filter @strider2/shared build",
+    "dev:api": "pnpm --filter @strider2/api dev",
+    "dev:web": "pnpm --filter @strider2/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "seed": "pnpm --filter @strider2/api seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

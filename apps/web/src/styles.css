@@ -1,0 +1,267 @@
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --border: #e2e2df;
+  --text: #1b1b18;
+  --text-muted: #6b6b64;
+  --accent: #2563a8;
+  --accent-soft: rgba(37, 99, 168, 0.14);
+  --warn: #c2701c;
+  --danger: #b0392f;
+  --success: #2f7a4b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --surface: #1e2024;
+    --border: #303236;
+    --text: #eceef0;
+    --text-muted: #9a9ca1;
+    --accent: #6fa8dc;
+    --accent-soft: rgba(111, 168, 220, 0.18);
+    --warn: #e0a458;
+    --danger: #e08579;
+    --success: #7ac296;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.dashboard {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+.small {
+  font-size: 0.8rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 720px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.primary {
+  margin-top: 12px;
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.provider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.provider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.provider-row > span:first-child {
+  flex: 1;
+}
+
+.pill {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pill--connected {
+  color: var(--success);
+  background: rgba(47, 122, 75, 0.14);
+}
+
+.goal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.goal-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.week-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.week-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+.week-card__range {
+  color: var(--text-muted);
+  flex: 1;
+}
+.week-card__load {
+  color: var(--text-muted);
+}
+
+.phase-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.phase-badge--taper,
+.phase-badge--recovery {
+  background: rgba(194, 112, 28, 0.16);
+  color: var(--warn);
+}
+.phase-badge--race {
+  background: rgba(176, 57, 47, 0.16);
+  color: var(--danger);
+}
+
+.week-card__workouts {
+  display: flex;
+  flex-direction: column;
+}
+.workout {
+  display: grid;
+  grid-template-columns: 44px 80px 1fr 70px 20px;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+.workout:first-child {
+  border-top: none;
+}
+.workout__date {
+  color: var(--text-muted);
+}
+.workout__sport {
+  text-transform: capitalize;
+  color: var(--text-muted);
+}
+.workout--missed .workout__status {
+  color: var(--danger);
+}
+.workout--completed .workout__status {
+  color: var(--success);
+}
+.workout--rest {
+  opacity: 0.55;
+}
+.workout--race {
+  font-weight: 600;
+}
+
+.adaptation-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adaptation-feed__item {
+  border-left: 3px solid var(--accent);
+  padding: 4px 10px;
+}
+.adaptation-feed__item--high_injury_risk_acwr,
+.adaptation-feed__item--overreached_low_tsb {
+  border-color: var(--danger);
+}
+.adaptation-feed__item--missed_sessions {
+  border-color: var(--warn);
+}
+.adaptation-feed__item--ahead_of_plan {
+  border-color: var(--success);
+}
+.adaptation-feed__header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.adaptation-feed__item p {
+  margin: 2px 0;
+  font-size: 0.85rem;
+}
+.adaptation-feed__action {
+  color: var(--text-muted);
+}
+
+.empty-state {
+  max-width: 480px;
+  margin: 80px auto;
+  text-align: center;
+  color: var(--text-muted);
+}
